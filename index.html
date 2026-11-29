@@ -101,7 +101,24 @@ function envoyer(){
   }
   parle("Je suis encore en train d'apprendre ! Essaie un bouton en haut : Maths, Français, Anglais, Motive-moi ou Blague. Et dis-moi ton nom !");
 }
-ajouter('lion',"Bonjour ! Je suis BSRO LE LION DU GENIE ECOLE, ton IA officielle ! Comment tu t'appelles ?");
+html
+<button onclick="parler()">🔊 Lire à voix haute</button>
+<button onclick="chanson()">🎵 Chanson</button>
+
+<script>
+function parler(){
+  let t = document.body.innerText;
+  let v = new SpeechSynthesisUtterance(t);
+  v.lang = 'fr-FR';
+  speechSynthesis.speak(v);
+}
+function chanson(){
+  let c = "Je suis le Lion du Genie, Maths, Francais, Anglais, je suis ton meilleur ami !";
+  let v = new SpeechSynthesisUtterance(c);
+  v.lang = 'fr-FR';
+  speechSynthesis.speak(v);
+}
+</script>('lion',"Bonjour ! Je suis BSRO LE LION DU GENIE ECOLE, ton IA officielle ! Comment tu t'appelles ?");
 </script>
 </body>
 </html>
