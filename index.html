@@ -1,124 +1,198 @@
- html
-<doctype html>
-  <html lang "fr">
+html
+<!DOCTYPE html>
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BSRO LE LION DU GENIE ECOLE - IA Officielle</title>
+<title>BSRO - Lion du Génie</title>
 <style>
-body{font-family:Arial;background:#FFF8E1;text-align:center;padding:10px}
-h1{color:#E65100;font-size:22px}
-#chat{background:white;border:2px solid orange;border-radius:15px;height:320px;overflow-y:auto;padding:10px;text-align:left;margin:10px 0}
-.lion{color:#E65100;font-weight:bold}
-.moi{color:blue}
-button{background:orange;border:none;padding:8px 10px;margin:3px;border-radius:20px;font-weight:bold}
-input{width:70%;padding:10px;border-radius:20px;border:1px solid orange}
-#envoyer{background:#4CAF50;color:white;padding:10px 15px;border-radius:20px;border:none}
+body{font-family:Arial;background:#FFF8E1;text-align:center;padding:15px}
+h1{color:#E65100;font-size:28px}
+button{padding:12px 15px;margin:5px;border:none;border-radius:15px;background:#FF9800;color:white;font-size:16px}
+button:active{background:#E65100}
+.box{background:white;padding:15px;border-radius:20px;margin:10px 0;box-shadow:0 2px 8px #ccc}
+input,textarea,select{width:90%;padding:12px;margin:8px;border-radius:12px;border:1px solid #ccc;font-size:16px}
+.big{font-size:22px;font-weight:bold}
 </style>
 </head>
 <body>
-<h1>🦁 BSRO LE LION 🦁<br>DU GÉNIE ÉCOLE</h1>
-<p>Ton IA Officielle - Maths, Français, Anglais</p>
-
-<div>
-<button onclick="mode='maths';parle('Mode Maths ! Pose-moi un calcul comme 12+8 ou 5*6')">Maths ➕</button>
-<button onclick="mode='francais';parle('Mode Français ! Demande-moi un mot ou une phrase')">Français 🇫🇷</button>
-<button onclick="mode='anglais';parle('Mode Anglais ! Dis-moi un mot en français, je traduis')">Anglais 🇬🇧</button>
-<button onclick="motiver()">Motive-moi 💪</button>
-<button onclick="blague()">Blague 😂</button>
-<button onclick="chanson()">Chanson 🎵</button>
-<button onclick="lire()">Lire à voix haute 🔊</button>
+<h1>🦁 BSRO - Lion du Génie</h1>
+<p>Maths • Français • Anglais • Je suis ton meilleur ami !</p>
+<button onclick="parler('Bonjour ! Je suis BSRO, le Lion du Génie. On va apprendre en s amusant !')">🔊 BSRO Parle</button>
+<button onclick="motiver()">💪 Motive-moi</button>
+<div class="box">
+<h2>🤖 BSRO Mini-IA - Donne-moi un ordre !</h2>
+<p>Essaie : bonjour / raconte une blague / motive-moi / calcule 5+5 / traduis bonjour / chante / qui es-tu ?</p>
+<input id="ordre" placeholder="Écris ton ordre ici...">
+<br><button onclick="repondre()">Envoyer mon ordre 🚀</button>
+<p class="big" id="reponseIA">Je t'écoute...</p>
+<button onclick="parler(document.getElementById('reponseIA').innerText)">🔊 Faire parler BSRO</button>
 </div>
-
-<div id="chat"></div>
-<input id="texte" placeholder="Écris ici... Ex: bonjour, 12+5, traduire bonjour">
-<button id="envoyer" onclick="envoyer()">Envoyer</button>
-
+<div class="box">
+<h2>🧮 Maths</h2>
+<p class="big" id="qMaths">Clique pour commencer</p>
+<input id="repMaths" type="number" placeholder="Ta réponse">
+<br><button onclick="nouvelleMaths()">Nouvelle Question</button>
+<button onclick="verifierMaths()">Vérifier</button>
+<p id="resMaths"></p>
+</div>
+<div class="box">
+<h2>🇫🇷 Français</h2>
+<p class="big" id="qFr">Clique pour commencer</p>
+<input id="repFr" placeholder="Ta réponse">
+<br><button onclick="nouvelleFr()">Nouvelle Question</button>
+<button onclick="verifierFr()">Vérifier</button>
+<p id="resFr"></p>
+</div>
+<div class="box">
+<h2>🇬🇧 Anglais</h2>
+<p class="big" id="qEn">Clique pour commencer</p>
+<input id="repEn" placeholder="Ta réponse en anglais">
+<br><button onclick="nouvelleEn()">Nouvelle Question</button>
+<button onclick="verifierEn()">Vérifier</button>
+<p id="resEn"></p>
+</div>
+<div class="box">
+<h2>🌍 Traduire</h2>
+<input id="motTraduire" placeholder="Ex: bonjour, lion, école...">
+<br><select id="sens">
+<option value="fr-en">Français ➡️ Anglais</option>
+<option value="en-fr">Anglais ➡️ Français</option>
+</select>
+<br><button onclick="traduire()">Traduire</button>
+<p class="big" id="resTraduire"></p>
+<button onclick="parler(document.getElementById('resTraduire').innerText)">🔊 Écouter la traduction</button>
+</div>
+<div class="box">
+<h2>😂 Blagues de BSRO</h2>
+<p class="big" id="blague">Clique pour rire !</p>
+<button onclick="blague()">Nouvelle Blague</button>
+<button onclick="parler(document.getElementById('blague').innerText)">🔊 Lire la blague</button>
+</div>
+<div class="box">
+<h2>🎵 Chansons</h2>
+<button onclick="chanson1()">🎵 Chanson du Lion</button>
+<button onclick="chanson2()">🎵 Chanson Maths</button>
+<button onclick="chanson3()">🎵 Chanson Anglais</button>
+<p class="big" id="chansonTexte"></p>
+<button onclick="parler(document.getElementById('chansonTexte').innerText)">🔊 Chanter</button>
+</div>
+<div class="box">
+<h2>🔊 Lire un texte à haute voix</h2>
+<textarea id="texteLire" rows="4" placeholder="Écris ou colle ton texte ici...">Je suis le Lion du Génie. J'aime les maths, le français et l'anglais.</textarea>
+<br><button onclick="parler(document.getElementById('texteLire').value)">🔊 Lire mon texte</button>
+<button onclick="arreter()">⏹️ Arrêter</button>
+</div>
+<p id="motivation" style="font-size:20px;color:#E65100;font-weight:bold"></p>
 <script>
-let mode='general';
-let nom='';
-let chat=document.getElementById('chat');
-let dernierTexte="Bonjour ! Je suis BSRO LE LION DU GENIE ECOLE !";
-function ajouter(qui,txt){
-  chat.innerHTML+="<p><b class='"+(qui=='lion'?'lion':'moi')+"'>"+(qui=='lion'?'🦁 BSRO : ':'👦 Toi : ')+"</b>"+txt+"</p>";
-  chat.scrollTop=chat.scrollHeight;
-  if(qui=='lion') dernierTexte=txt;
+let repM=0, repF="", repE="";
+function parler(t){
+  speechSynthesis.cancel();
+  let v=new SpeechSynthesisUtterance(t);
+  v.lang='fr-FR'; v.rate=0.9;
+  speechSynthesis.speak(v);
 }
-function parle(txt){ ajouter('lion',txt); }
+function arreter(){ speechSynthesis.cancel(); }
+function nouvelleMaths(){
+  let a=Math.floor(Math.random()*10)+1;
+  let b=Math.floor(Math.random()*10)+1;
+  repM=a+b;
+  document.getElementById('qMaths').innerText=a+" + "+b+" = ?";
+  document.getElementById('resMaths').innerText="";
+  document.getElementById('repMaths').value="";
+}
+function verifierMaths(){
+  let r=document.getElementById('repMaths').value;
+  if(r==repM){ document.getElementById('resMaths').innerText="🎉 BRAVO ! Tu es un génie !"; parler("Bravo ! Tu es un génie !"); }
+  else{ document.getElementById('resMaths').innerText="💪 Presque ! Essaie encore !"; parler("Presque ! Essaie encore !"); }
+}
+let frQs=[["Quel est le pluriel de 'chat' ?","chats"],["Quel est le contraire de 'grand' ?","petit"],["Complète : Je ___ à l'école (aller)","vais"],["Quel est le féminin de 'ami' ?","amie"]];
+let frI=0;
+function nouvelleFr(){
+  frI=Math.floor(Math.random()*frQs.length);
+  document.getElementById('qFr').innerText=frQs[frI][0];
+  document.getElementById('resFr').innerText=""; document.getElementById('repFr').value="";
+}
+function verifierFr(){
+  let r=document.getElementById('repFr').value.toLowerCase().trim();
+  if(r==frQs[frI][1]){ document.getElementById('resFr').innerText="🎉 Super ! Excellent français !"; parler("Super ! Excellent français !"); }
+  else{ document.getElementById('resFr').innerText="💪 La réponse était : "+frQs[frI][1]; }
+}
+let enQs=[["Comment on dit 'lion' en anglais ?","lion"],["Comment on dit 'école' en anglais ?","school"],["Comment on dit 'bonjour' en anglais ?","hello"],["Comment on dit 'ami' en anglais ?","friend"]];
+let enI=0;
+function nouvelleEn(){
+  enI=Math.floor(Math.random()*enQs.length);
+  document.getElementById('qEn').innerText=enQs[enI][0];
+  document.getElementById('resEn').innerText=""; document.getElementById('repEn').value="";
+}
+function verifierEn(){
+  let r=document.getElementById('repEn').value.toLowerCase().trim();
+  if(r==enQs[enI][1]){ document.getElementById('resEn').innerText="🎉 Amazing ! You are great !"; parler("Amazing ! You are great !"); }
+  else{ document.getElementById('resEn').innerText="💪 C'était : "+enQs[enI][1]; }
+}
+let dico={"bonjour":"hello","lion":"lion","école":"school","ami":"friend","chat":"cat","chien":"dog","livre":"book","maison":"house","soleil":"sun","lune":"moon","merci":"thank you","eau":"water","papa":"dad","maman":"mom"};
+function traduire(){
+  let m=document.getElementById('motTraduire').value.toLowerCase().trim();
+  let sens=document.getElementById('sens').value;
+  let res="Je ne connais pas encore ce mot, apprends-le moi !";
+  if(sens=="fr-en" && dico[m]) res=m+" en anglais = "+dico[m];
+  if(sens=="en-fr"){ for(let k in dico){ if(dico[k]==m) res=m+" en français = "+k; } }
+  document.getElementById('resTraduire').innerText=res;
+}
+let mots=["Tu es plus fort que tu le crois ! 💪","Chaque erreur te rend plus intelligent ! 🧠","Les génies n'abandonnent jamais ! 🦁","Aujourd'hui tu vas réussir ! ⭐","Tu es le meilleur élève de BSRO ! 🎉"];
 function motiver(){
-  let m=["Tu es un génie ! Continue, tu vas réussir ! 💪","N'abandonne jamais ! BSRO croit en toi ! 🦁","Chaque erreur te rend plus intelligent !","Tu es plus fort que tu le penses !","Aujourd'hui tu apprends, demain tu enseignes !"];
-  parle(m[Math.floor(Math.random()*m.length)]);
+  let m=mots[Math.floor(Math.random()*mots.length)];
+  document.getElementById('motivation').innerText=m; parler(m);
 }
+let blagues=["Pourquoi les lions ne jouent jamais aux cartes ? Parce qu'ils ont peur des tricheurs ! 😂","Que dit un zéro à un huit ? Belle ceinture ! 😂","Pourquoi les maths sont tristes ? Parce qu'elles ont trop de problèmes ! 😂","Que dit un livre à un autre livre ? On se retrouve à la bibliothèque ! 📚","Pourquoi le lion est allé à l'école ? Pour devenir le roi des génies ! 🦁"];
 function blague(){
-  let b=["Pourquoi les lions ne jouent pas aux cartes ? Parce qu'ils ont peur de se faire dévorer ! 😂","Que dit un lion qui a faim ? J'ai une faim de lion ! 🦁","Pourquoi 6 a peur de 7 ? Parce que 7 a mangé 9 ! 😂","Quel est l'animal le plus drôle ? Le chat, parce qu'il fait des chats-trophes !"];
-  parle(b[Math.floor(Math.random()*b.length)]);
+  let b=blagues[Math.floor(Math.random()*blagues.length)];
+  document.getElementById('blague').innerText=b;
 }
-function chanson(){
-  parle("Quel style aimes-tu ? Écris : rap, gospel, makossa, ou douce. Exemple : chanson rap");
+function chanson1(){
+  let t="Je suis le Lion du Génie, je suis ton meilleur ami, maths, français, anglais, on apprend toute la vie !";
+  document.getElementById('chansonTexte').innerText=t; parler(t);
 }
-function lire(){
-  let u=new SpeechSynthesisUtterance(dernierTexte);
-  u.lang='fr-FR'; speechSynthesis.speak(u);
-  parle("Je lis à voix haute 🔊");
+function chanson2(){
+  let t="Un plus un égale deux, deux plus deux égale quatre, les maths c'est facile, avec BSRO on s'éclate !";
+  document.getElementById('chansonTexte').innerText=t; parler(t);
 }
-function traduire(mot){
-  let d={bonjour:'hello',merci:'thank you',lion:'lion',ecole:'school',maison:'house',ami:'friend',amour:'love',soleil:'sun',eau:'water',chien:'dog',chat:'cat',hello:'bonjour',thank:'merci',school:'école',love:'amour'};
-  mot=mot.toLowerCase().trim();
-  return d[mot]||"Je ne connais pas encore ce mot, mais j'apprends ! Essaie : bonjour, merci, lion, école";
+function chanson3(){
+  let t="Hello, hello, my friend ! Lion, school, book and sun ! English is so fun, with BSRO we are number one !";
+  document.getElementById('chansonTexte').innerText=t; parler(t);
 }
-function envoyer(){
-  let t=document.getElementById('texte').value;
-  if(!t) return;
-  ajouter('moi',t);
-  document.getElementById('texte').value='';
-  let bas=t.toLowerCase();
-  if(bas.includes('bonjour')||bas.includes('salut')){ parle("Bonjour "+(nom||"mon ami")+" ! Comment tu t'appelles ? Écris : je m'appelle ..."); return; }
-  if(bas.includes("je m'appelle")||bas.includes('je mappelle')){
-    nom=t.split('appelle')[1].trim(); parle("Enchanté "+nom+" ! Je vais me souvenir de toi. Que veux-tu apprendre aujourd'hui ?"); return;
-  }
-  if(bas.includes('motive')){ motiver(); return; }
-  if(bas.includes('blague')){ blague(); return; }
-  if(bas.includes('chanson rap')){ parle("🎵 Chanson Rap pour toi : Reste fort, reste fier, BSRO est là, tu vas réussir ! 🎵"); return; }
-  if(bas.includes('chanson gospel')){ parle("🎵 Chanson Gospel : Alléluia, tu es béni, avance avec foi ! 🎵"); return; }
-  if(bas.includes('chanson makossa')){ parle("🎵 Chanson Makossa : Danse, bouge, apprends en t'amusant ! 🎵"); return; }
-  if(bas.includes('chanson')){ parle("🎵 Je te propose : Écoute une chanson douce pour te concentrer, ou du Makossa pour être joyeux ! Dis-moi : chanson rap, gospel ou makossa"); return; }
-  if(bas.includes('traduire')||mode=='anglais'){
-    let mot=bas.replace('traduire','').replace('en anglais','').trim();
-    if(mot) parle("En anglais, '"+mot+"' se dit : <b>"+traduire(mot)+"</b>"); else parle("Dis-moi un mot. Exemple : traduire bonjour");
-    return;
-  }
-  if(mode=='maths' || /[0-9]+\s*[\+\-\*\/x]\s*[0-9]+/.test(bas)){
+function repondre(){
+  let o = document.getElementById('ordre').value.toLowerCase();
+  let r = "";
+  if(o.includes("bonjour") || o.includes("salut")){
+    r = "Bonjour Robert ! Je suis content de te voir ! 🦁";
+  } else if(o.includes("blague")){
+    blague(); r = document.getElementById('blague').innerText;
+  } else if(o.includes("motive") || o.includes("motiver")){
+    motiver(); r = document.getElementById('motivation').innerText;
+  } else if(o.includes("chante") || o.includes("chanson")){
+    chanson1(); r = "Je chante pour toi ! 🎵";
+  } else if(o.includes("calcule") || o.includes("+") || o.includes("-") || o.includes("x") || o.includes("*")){
     try{
-      let calcul=bas.replace(/x/g,'*').replace(/:/g,'/').match(/[0-9+\-*/(). ]+/)[0];
-      let res=eval(calcul);
-      parle("Le résultat de "+calcul+" = <b>"+res+"</b> ! Bravo ! Veux-tu un autre calcul ?");
-    }catch(e){ parle("Je n'ai pas compris ce calcul. Essaie : 12+8"); }
-    return;
+      let calcul = o.replace("calcule","").replace("calculer","").replace("combien fait","").trim();
+      let resultat = eval(calcul);
+      r = "Le résultat de " + calcul + " = " + resultat + " 🧮";
+    }catch(e){ r = "Je n'ai pas compris le calcul, essaie : calcule 5+5"; }
+  } else if(o.includes("traduis")){
+    document.getElementById('motTraduire').value = o.replace("traduis","").trim();
+    traduire(); r = document.getElementById('resTraduire').innerText;
+  } else if(o.includes("qui es-tu") || o.includes("tu t'appelles")){
+    r = "Je suis BSRO, le Lion du Génie, ton meilleur ami !";
+  } else if(o.includes("aide") || o.includes("apprendre")){
+    r = "Je peux t'aider en Maths, Français, Anglais, traduire, blagues et chansons !";
+  } else {
+    r = "Hmm, je suis encore un petit robot. Essaie : blague, motive-moi, chante, calcule 5+5";
   }
-  if(mode=='francais'){
-    parle("En Français, ta phrase est bien ! Essaie d'écrire une phrase plus longue, et je vais t'aider à la corriger. Tu veux un exercice ? Écris : exercice");
-    return;
-  }
-  parle("Je suis encore en train d'apprendre ! Essaie un bouton en haut : Maths, Français, Anglais, Motive-moi ou Blague. Et dis-moi ton nom !");
+  document.getElementById('reponseIA').innerText = r;
+  parler(r);
+  document.getElementById('ordre').value = "";
 }
-html
-<button onclick="parler()">🔊 Lire à voix haute</button>
-<button onclick="chanson()">🎵 Chanson</button>
-
-<script>
-function parler(){
-  let t = document.body.innerText;
-  let v = new SpeechSynthesisUtterance(t);
-  v.lang = 'fr-FR';
-  speechSynthesis.speak(v);
-}
-function chanson(){
-  let c = "Je suis le Lion du Genie, Maths, Francais, Anglais, je suis ton meilleur ami !";
-  let v = new SpeechSynthesisUtterance(c);
-  v.lang = 'fr-FR';
-  speechSynthesis.speak(v);
-}
-</script>('lion',"Bonjour ! Je suis BSRO LE LION DU GENIE ECOLE, ton IA officielle ! Comment tu t'appelles ?");
+nouvelleMaths(); nouvelleFr(); nouvelleEn(); blague();
 </script>
 </body>
 </html>
