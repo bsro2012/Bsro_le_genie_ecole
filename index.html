@@ -1,20 +1,107 @@
-
-html
-<!DOCTYPE html>
-<html>
+ html
+<doctype html>
+  <html lang "fr">
 <head>
-<title>Le Lion de Bsro</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BSRO LE LION DU GENIE ECOLE - IA Officielle</title>
 <style>
-body{background:#000;color:#fff;text-align:center;font-family:Arial}
-h1{color:gold;font-size:40px}
-img{width:90%;border:5px solid gold;border-radius:20px}
-button{background:gold;padding:15px;font-size:20px;border:none;border-radius:10px}
+body{font-family:Arial;background:#FFF8E1;text-align:center;padding:10px}
+h1{color:#E65100;font-size:22px}
+#chat{background:white;border:2px solid orange;border-radius:15px;height:320px;overflow-y:auto;padding:10px;text-align:left;margin:10px 0}
+.lion{color:#E65100;font-weight:bold}
+.moi{color:blue}
+button{background:orange;border:none;padding:8px 10px;margin:3px;border-radius:20px;font-weight:bold}
+input{width:70%;padding:10px;border-radius:20px;border:1px solid orange}
+#envoyer{background:#4CAF50;color:white;padding:10px 15px;border-radius:20px;border:none}
 </style>
 </head>
 <body>
-<h1>🦁 LE LION DE BSRO 🦁</h1>
-<img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=800">
-<p>Le Roi des Animaux - Le Génie de l'École</p>
-<button onclick="alert('Bravo Bsro ! Tu es un génie !')">Clique-moi !</button>
+<h1>🦁 BSRO LE LION 🦁<br>DU GÉNIE ÉCOLE</h1>
+<p>Ton IA Officielle - Maths, Français, Anglais</p>
+
+<div>
+<button onclick="mode='maths';parle('Mode Maths ! Pose-moi un calcul comme 12+8 ou 5*6')">Maths ➕</button>
+<button onclick="mode='francais';parle('Mode Français ! Demande-moi un mot ou une phrase')">Français 🇫🇷</button>
+<button onclick="mode='anglais';parle('Mode Anglais ! Dis-moi un mot en français, je traduis')">Anglais 🇬🇧</button>
+<button onclick="motiver()">Motive-moi 💪</button>
+<button onclick="blague()">Blague 😂</button>
+<button onclick="chanson()">Chanson 🎵</button>
+<button onclick="lire()">Lire à voix haute 🔊</button>
+</div>
+
+<div id="chat"></div>
+<input id="texte" placeholder="Écris ici... Ex: bonjour, 12+5, traduire bonjour">
+<button id="envoyer" onclick="envoyer()">Envoyer</button>
+
+<script>
+let mode='general';
+let nom='';
+let chat=document.getElementById('chat');
+let dernierTexte="Bonjour ! Je suis BSRO LE LION DU GENIE ECOLE !";
+function ajouter(qui,txt){
+  chat.innerHTML+="<p><b class='"+(qui=='lion'?'lion':'moi')+"'>"+(qui=='lion'?'🦁 BSRO : ':'👦 Toi : ')+"</b>"+txt+"</p>";
+  chat.scrollTop=chat.scrollHeight;
+  if(qui=='lion') dernierTexte=txt;
+}
+function parle(txt){ ajouter('lion',txt); }
+function motiver(){
+  let m=["Tu es un génie ! Continue, tu vas réussir ! 💪","N'abandonne jamais ! BSRO croit en toi ! 🦁","Chaque erreur te rend plus intelligent !","Tu es plus fort que tu le penses !","Aujourd'hui tu apprends, demain tu enseignes !"];
+  parle(m[Math.floor(Math.random()*m.length)]);
+}
+function blague(){
+  let b=["Pourquoi les lions ne jouent pas aux cartes ? Parce qu'ils ont peur de se faire dévorer ! 😂","Que dit un lion qui a faim ? J'ai une faim de lion ! 🦁","Pourquoi 6 a peur de 7 ? Parce que 7 a mangé 9 ! 😂","Quel est l'animal le plus drôle ? Le chat, parce qu'il fait des chats-trophes !"];
+  parle(b[Math.floor(Math.random()*b.length)]);
+}
+function chanson(){
+  parle("Quel style aimes-tu ? Écris : rap, gospel, makossa, ou douce. Exemple : chanson rap");
+}
+function lire(){
+  let u=new SpeechSynthesisUtterance(dernierTexte);
+  u.lang='fr-FR'; speechSynthesis.speak(u);
+  parle("Je lis à voix haute 🔊");
+}
+function traduire(mot){
+  let d={bonjour:'hello',merci:'thank you',lion:'lion',ecole:'school',maison:'house',ami:'friend',amour:'love',soleil:'sun',eau:'water',chien:'dog',chat:'cat',hello:'bonjour',thank:'merci',school:'école',love:'amour'};
+  mot=mot.toLowerCase().trim();
+  return d[mot]||"Je ne connais pas encore ce mot, mais j'apprends ! Essaie : bonjour, merci, lion, école";
+}
+function envoyer(){
+  let t=document.getElementById('texte').value;
+  if(!t) return;
+  ajouter('moi',t);
+  document.getElementById('texte').value='';
+  let bas=t.toLowerCase();
+  if(bas.includes('bonjour')||bas.includes('salut')){ parle("Bonjour "+(nom||"mon ami")+" ! Comment tu t'appelles ? Écris : je m'appelle ..."); return; }
+  if(bas.includes("je m'appelle")||bas.includes('je mappelle')){
+    nom=t.split('appelle')[1].trim(); parle("Enchanté "+nom+" ! Je vais me souvenir de toi. Que veux-tu apprendre aujourd'hui ?"); return;
+  }
+  if(bas.includes('motive')){ motiver(); return; }
+  if(bas.includes('blague')){ blague(); return; }
+  if(bas.includes('chanson rap')){ parle("🎵 Chanson Rap pour toi : Reste fort, reste fier, BSRO est là, tu vas réussir ! 🎵"); return; }
+  if(bas.includes('chanson gospel')){ parle("🎵 Chanson Gospel : Alléluia, tu es béni, avance avec foi ! 🎵"); return; }
+  if(bas.includes('chanson makossa')){ parle("🎵 Chanson Makossa : Danse, bouge, apprends en t'amusant ! 🎵"); return; }
+  if(bas.includes('chanson')){ parle("🎵 Je te propose : Écoute une chanson douce pour te concentrer, ou du Makossa pour être joyeux ! Dis-moi : chanson rap, gospel ou makossa"); return; }
+  if(bas.includes('traduire')||mode=='anglais'){
+    let mot=bas.replace('traduire','').replace('en anglais','').trim();
+    if(mot) parle("En anglais, '"+mot+"' se dit : <b>"+traduire(mot)+"</b>"); else parle("Dis-moi un mot. Exemple : traduire bonjour");
+    return;
+  }
+  if(mode=='maths' || /[0-9]+\s*[\+\-\*\/x]\s*[0-9]+/.test(bas)){
+    try{
+      let calcul=bas.replace(/x/g,'*').replace(/:/g,'/').match(/[0-9+\-*/(). ]+/)[0];
+      let res=eval(calcul);
+      parle("Le résultat de "+calcul+" = <b>"+res+"</b> ! Bravo ! Veux-tu un autre calcul ?");
+    }catch(e){ parle("Je n'ai pas compris ce calcul. Essaie : 12+8"); }
+    return;
+  }
+  if(mode=='francais'){
+    parle("En Français, ta phrase est bien ! Essaie d'écrire une phrase plus longue, et je vais t'aider à la corriger. Tu veux un exercice ? Écris : exercice");
+    return;
+  }
+  parle("Je suis encore en train d'apprendre ! Essaie un bouton en haut : Maths, Français, Anglais, Motive-moi ou Blague. Et dis-moi ton nom !");
+}
+ajouter('lion',"Bonjour ! Je suis BSRO LE LION DU GENIE ECOLE, ton IA officielle ! Comment tu t'appelles ?");
+</script>
 </body>
 </html>
